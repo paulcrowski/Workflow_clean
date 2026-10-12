@@ -68,24 +68,29 @@ Zasada:
 
 ## 5. MCP/tools tylko per task
 
-Nie trzymaj wszystkich MCP/tools jako always-on.
+Dobieraj narzędzia do taska i sprawdzaj ich faktyczny koszt kontekstu.
 
 Zasada:
-- always-on tylko narzędzia codzienne,
-- reszta włączana per sesja/per task,
-- jeśli task nie wymaga narzędzia, narzędzie jest OFF.
+- odróżniaj katalog nazw i instrukcje serwerów od pełnych schematów narzędzi; przy odroczonym ładowaniu schematy trafiają do kontekstu dopiero przy użyciu,
+- wybierz potrzebne MCP na początku sesji; ograniczaj zbędne integracje na podstawie dostępnej diagnostyki, bez założenia, że każdy serwer ładuje wszystkie schematy,
+- gdy CLI zapewnia ten sam wynik i uprawnienia, wybierz mniej kosztowną ścieżkę,
+- nie zmieniaj konfiguracji MCP bez zakresu i uprawnienia; repo opisuje zasadę, a konfigurację kontroluje host,
+- nie zmieniaj bez potrzeby modelu, effortu ani zestawu narzędzi w środku zadania; wpływ na cache zależy od produktu i wersji, nie wpisuj uniwersalnego TTL ani wyjątków dla modeli.
 
-## 6. Limit długości sesji
+## 6. Zarządzanie sesją i ciągłością
 
-Długie rozmowy są kosztowne i pogarszają precyzję.
+Zarządzaj kontekstem według jego zajętości i przydatności, nie liczby wymian.
 
 Zasada:
-- po 15-20 wymianach zrób compact summary,
+- przy nowym, niezależnym problemie zacznij nową sesję z potrzebnym kontekstem,
+- podsumowuj zakończone etapy; rozważ kompakcję przy dużej zajętości, nadmiarze logów lub utracie precyzji, bez sztywnego progu wymian,
+- przed długą przerwą w obszernym zadaniu rozważ kompakcję lub krótkie przekazanie stanu; sama kompakcja także zużywa tokeny,
 - przy dużym tasku po każdym etapie zapisz outcome do tasks/todo.md, jeśli jest na allowliście; w `audit-only` podsumuj etap wyłącznie w rozmowie,
 - nie trzymaj całego procesu tylko w rozmowie.
 
 Summary ma zawierać:
 - cel,
+- scope i ograniczenia,
 - root cause,
 - decyzje,
 - zmienione pliki,
@@ -136,6 +141,7 @@ Raz w tygodniu sprawdź:
 - opisy dostępnych skilli i instrukcje faktycznie wczytywane do zadań,
 - aktywne MCP/tools,
 - średnią długość sesji,
+- objętość outputu komend i dostępną diagnostykę cache; bez pomiaru całego taska nie deklaruj oszczędności,
 - czy prompt roboczy nie stał się za długi.
 
 Cel:
