@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const os = require("os");
+const { spawnSync } = require("child_process");
 
 const root = path.resolve(process.env.CHECK_PROJECT_ROOT || ".");
 const packageFile = path.resolve(process.env.CHECK_PROJECT_PACKAGE_FILE || path.join(root, "package.json"));
@@ -42,17 +43,47 @@ if (placeholders.length) {
   fail(`Project scripts cannot be placeholders: ${placeholders.join(", ")}`);
 }
 
-for (const name of requiredScripts) {
+let logDir;
+for (const [index, name] of requiredScripts.entries()) {
   if (dryRun) {
     console.log(`check:project-gates DRY_RUN npm run ${name}`);
     continue;
   }
 
   console.log(`check:project-gates RUN npm run ${name}`);
-  execFileSync("npm", ["run", name], { cwd: root, stdio: "inherit" });
+  logDir ||= fs.mkdtempSync(path.join(os.tmpdir(), "workflow-gates-"));
+  const logFile = path.join(logDir, `${index + 1}.log`);
+  const fd = fs.openSync(logFile, "w", 0o600);
+  let result;
+  try {
+    result = spawnSync("npm", ["run", name], { cwd: root, stdio: ["inherit", fd, fd] });
+  } finally {
+    fs.closeSync(fd);
+  }
+  if (result.error || result.signal || result.status !== 0) {
+    const code = result.signal ? 128 + os.constants.signals[result.signal] : result.status || 1;
+    console.error(`check:project-gates FAIL - npm run ${name} exit ${code}; log: ${logFile}`);
+    if (result.error || result.signal) console.error(result.error?.message || result.signal);
+    printTail(logFile);
+    process.exit(code);
+  }
+  console.log(`check:project-gates PASS - npm run ${name} exit 0; log: ${logFile}`);
 }
 
 console.log(`check:project-gates PASS - ${requiredScripts.join(", ")}`);
+
+function printTail(file) {
+  const fd = fs.openSync(file, "r");
+  try {
+    const size = fs.fstatSync(fd).size;
+    const buffer = Buffer.alloc(Math.min(size, 4096));
+    const bytes = fs.readSync(fd, buffer, 0, buffer.length, size - buffer.length);
+    if (size > buffer.length) console.error("Last 4096 bytes; full output in log above:");
+    process.stderr.write(buffer.subarray(0, bytes));
+  } finally {
+    fs.closeSync(fd);
+  }
+}
 
 function isPlaceholderScript(script) {
   const value = String(script).trim();

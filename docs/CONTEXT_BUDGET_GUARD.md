@@ -52,6 +52,12 @@ Hooki nie mają:
 - dopisywać historii projektu,
 - ładować wielu plików kontekstu na każdy prompt.
 
+Output komend:
+- używaj cichych reporterów, które zachowują błędy i kod wyjścia; nie ukrywaj problemów przez `|| true`,
+- przy PASS pokazuj komendę, krótki wynik i kod wyjścia; przy FAIL potrzebną diagnostykę,
+- `check:project-gates` zachowuje pełny stdout/stderr w prywatnym katalogu tymczasowym i pokazuje ścieżkę logu; przy FAIL także ostatnie 4096 bajtów,
+- logi pozostają lokalnie do usunięcia przez użytkownika lub system; czytaj potrzebne fragmenty, nie wklejaj całości do rozmowy.
+
 ## 4. Skille tylko gdy pasują do taska
 
 Zasada:
