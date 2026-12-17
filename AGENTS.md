@@ -35,7 +35,7 @@ Dla `audit-only` wyjątek: opisz cel, zakres i wynik w rozmowie; nie uruchamiaj 
 Zawsze startuj od tego pliku.
 
 Czytaj dodatkowe źródła tylko wtedy, gdy task tego wymaga:
-- `docs/AGENT_READY_WORKFLOW.md` dla projektowania taska.
+- `docs/AGENT_READY_WORKFLOW.md` przy projektowaniu zadania, porównaniu A/B, odbiorze nagrania lub pracy z limitem czasu. Czytaj właściwą sekcję.
 - `docs/ARCHITECTURE_GUARDS.md` dla runtime/API/worker/UI/provider.
 - `docs/CODE_STRUCTURE_GUARDS.md` dla dużych plików, granic modułów i zależności.
 - `docs/CONTEXT_BUDGET_GUARD.md` dla długich albo drogich sesji.

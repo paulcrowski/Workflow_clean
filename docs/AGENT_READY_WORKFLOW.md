@@ -2,7 +2,31 @@
 
 Cel tego dokumentu: projektowac taski tak, zeby agent mogl wykonac je lokalnie, deterministycznie i z dowodem PASS/FAIL.
 
-`AGENTS.md` jest always-on entrypointem. Ten dokument jest ladowany tylko wtedy, gdy task wymaga projektowania albo poprawy taska.
+Zacznij od `AGENTS.md`. Poniższe procedury stosuj tylko do pasujących zadań. W trybie `audit-only` oceniaj istniejące materiały bez zapisu, tworzenia wariantów ani uruchamiania renderu.
+
+## Porównanie A/B
+
+Gdy użytkownik chce porównać dwa rozwiązania, ustal wspólny punkt wyjścia, dane, ograniczenia i miarę sukcesu. Wybierz najmniejszą próbkę, która ujawni różnicę.
+
+- Przy wyraźnym zleceniu pracy równoległej przydziel po jednym agencie na wariant. Dla zmian kodu użyj osobnych worktree z tego samego commita. Rozdziel też pliki wynikowe. Bez zlecenia delegacji porównaj warianty samodzielnie.
+- Obie próby muszą mieścić się w dozwolonym zakresie. Zachowaj zaakceptowaną wersję. Porównaj ten sam scenariusz, sprzęt i rozdzielczość. Przy zmianach wizualnych pokaż ten sam moment obok siebie, w ruchu dla animacji.
+- Podaj wyniki dla każdego kryterium, kompromisy i rekomendację. Jeśli oba warianty zawodzą, wskaż gdzie. Samo porównanie kończy się bez scalania i wdrożenia.
+
+## Odbiór nagrania lub animacji
+
+1. Ustal dokładną wersję i zakres. Obejrzyj cały oceniany materiał w normalnym tempie z dźwiękiem, jeśli go zawiera. Sprawdź płynność ruchu, kontakt postaci z podłożem i przedmiotami, czas na przeczytanie tekstu oraz synchronizację dźwięku z obrazem.
+2. Przy usterce podaj czas i objaw. Obejrzyj podejrzany fragment klatka po klatce. Jeśli zlecono poprawki, popraw w zakresie zadania i zweryfikuj całą wynikową wersję ponownie.
+3. Rozdziel pomiary techniczne, odtworzenie i akceptację użytkownika. Jeśli brakuje pełnego odtworzenia, wskaż obejrzany zakres i oznacz odbiór jako `HOLD_FOR_PLAYBACK`. Nie przyznawaj PASS za pełny odbiór na podstawie klatek, transkrypcji lub metadanych.
+
+## Długa praca z limitem czasu (Persistent)
+
+Używaj przy zadaniu z samodzielnie sprawdzalnym wynikiem. Tryb i budżet wybiera użytkownik. Nie obiecuj pracy w tle bez potwierdzenia, że jest dostępna. Limit czasu nie określa limitu kosztów ani zgody na płatne operacje.
+
+Przykład polecenia na noc
+
+> Do 7:00 czasu warszawskiego napraw eksport raportu w WebKit. Zachowaj publiczne API. Odtwórz błąd, sprawdź treść wyeksportowanego PDF i uruchom testy regresji. Zakończ wcześniej, gdy spełnisz kryteria. Bez publikacji.
+
+Przy zmianie wskazówek zachowaj cel, dotychczasowe wyniki i termin, o ile użytkownik ich nie zmienił. Ponownie sprawdź części, na które wpłynęła korekta. Gdy zabraknie czasu lub dalszy postęp wymaga decyzji, podaj ostatni zweryfikowany wynik, podjęte decyzje i niespełnione kryteria. Częściowy sukces nie daje PASS dla całości.
 
 ## Tryby pracy
 
