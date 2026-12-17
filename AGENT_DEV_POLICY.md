@@ -14,7 +14,7 @@ Dokument referencyjny workflow. Nie jest always-on entrypointem; czytaj go tylko
 8. Nie ma DONE bez dowodu.
 9. Nie refaktoruj przy okazji.
 10. Nie dodawaj nowych funkcji poza zakresem.
-11. Jeśli task wymaga >20 plików albo >250 LOC diffu, przerwij i zrób re-plan.
+11. Przed przekroczeniem limitu zmian dla danego trybu z AGENTS.md przeplanuj zadanie. Wyłączenia określa scripts/check-diff-size.js.
 12. Moduł zna tylko własne pliki i kontrakty, nie wnętrze całego repo.
 13. UI, logika biznesowa i data access mają być rozdzielone.
 14. Operacje krytyczne mają timeout, idempotency i fail-closed.
@@ -94,7 +94,7 @@ Każdy moduł:
 - ma testy przy module,
 - nie importuje wnętrza obcych modułów.
 
-If agent musi czytać >20 plików, task albo architektura są źle zaprojektowane.
+Przy odczycie ponad 20 plików podziel analizę na etapy. Odczyt nie zwiększa liczby zmienionych plików.
 
 ## Design Review Before Codegen
 

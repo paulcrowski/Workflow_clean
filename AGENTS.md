@@ -109,52 +109,16 @@ Przed kodowaniem wskaż:
 
 Jeśli nie da się opisać końca flow, retry policy, idempotencji albo źródła prawdy, nie koduj. Użyj `docs/ARCHITECTURE_GUARDS.md`.
 
-## Zasady Pracy
+## Praca i komunikacja
 
-1. Jedna zmiana = jeden commit.
-2. Jeden task = jeden problem.
-3. Każdy task ma mieć PASS / FAIL.
-4. Nie ma DONE bez dowodu.
-5. Nie refaktoruj przy okazji.
-6. Nie dodawaj funkcji poza zakresem.
-7. Nie twórz nowego subsystemu bez zgody.
-8. Nie dotykaj plików poza zakresem.
-9. Jeśli task wymaga >20 plików albo >250 LOC diffu, przerwij i zrób re-plan.
-10. Nie ładuj wszystkich guardów do każdego promptu.
+Jeden task rozwiązuje jeden problem. Jedna zmiana to jeden commit. Bez refaktoru przy okazji i nowych subsystemów bez zgody.
+Przed przekroczeniem limitu trybu zatrzymaj się i przeplanuj zmianę. Dla `RUNTIME_FIX`, `STRUCTURE_FIX` i `FEATURE` limit to 12 liczonych plików i 250 dodanych lub usuniętych linii łącznie. Wyłączenia określa `scripts/check-diff-size.js`.
 
-## Minimalny Format Przed Kodowaniem
+Przed małą poprawką podaj tryb, przyczynę z dowodem, zmianę i sposób sprawdzenia. Dla większej uwzględnij też blocker, granice, kontrakt, ryzyka, wymagane zabezpieczenia i plan testów. W audycie podaj fakty, dowody, ryzyka i plan naprawczy.
 
-`MINIMAL_FIX`
-- tryb pracy
-- root cause
-- dowód
-- minimalny fix
-- test
-
-`CONTENT_FIX`
-- tryb pracy
-- root cause
-- dowód
-- minimalny fix
-- test albo visual/render proof
-
-`RUNTIME_FIX` / `STRUCTURE_FIX` / `FEATURE`
-- tryb pracy
-- Priorytet / Blocker
-- diagnoza
-- granice
-- kontrakt
-- failure modes
-- Guard Scope
-- plan testów
-- plan zmiany
-
-`AUDIT`
-- fakty
-- dowody
-- ryzyka
-- plan naprawczy
-- zero kodu
+- Oceniaj zastrzeżenia na podstawie dowodów. Sprawdź wątpliwości, uzasadnij podtrzymane stanowisko lub nazwij i popraw błąd.
+- Przy przeszkodzie sprawdź inną drogę w zakresie zadania i dokończ niezależne części. Dla zablokowanej części zastosuj zasady Escalation.
+- Przy długiej pracy informuj krótko o postępie mniej więcej co minutę w naturalnej przerwie. Przy samym monitorowaniu zgłaszaj istotne zmiany.
 
 ## Zakazy
 
@@ -173,15 +137,6 @@ Jeśli nie da się opisać końca flow, retry policy, idempotencji albo źródł
 - obchodzenie kontraktów modułów
 - zgadywanie bez dowodu
 
-## Raport Po Zmianie
+## Raport po zmianie
 
-Pisz krótko i prostym językiem, zaczynając od wyniku. Dla małej zmiany możesz połączyć poniższe pola w kilka zdań, zachowując dowód weryfikacji i istotne ograniczenia. Pokaż:
-
-Zrobione:
-Pliki:
-Dlaczego:
-Jak sprawdzono:
-Wynik: PASS / FAIL
-Czego nie ruszałem:
-Ryzyka:
-Follow-up / Parking Lot:
+Zacznij od wyniku PASS / FAIL i dowodu weryfikacji. Krótko wskaż zmianę, pliki, powód i istotne ograniczenia. Wymień pozostawione ryzyka lub dalsze kroki, gdy występują. Bez dowodu nie ogłaszaj sukcesu.

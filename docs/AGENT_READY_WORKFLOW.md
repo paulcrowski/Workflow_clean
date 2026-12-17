@@ -79,9 +79,9 @@ Dobry task jest:
 - non-global.
 
 Regula praktyczna:
-- idealnie 3-10 plikow,
-- maksymalnie 10-20 plikow,
-- jesli agent musi czytac wiecej niz 20 plikow, task trzeba podzielic.
+Planuj zmiany w limitach trybu z `AGENTS.md`. Liczenie zmian i wyłączenia opisuje `scripts/check-diff-size.js`. Jeśli diagnoza wymaga przeczytania ponad 20 plików, podziel analizę na etapy.
+
+**Zmiany instrukcji.** Porównuj jedną regułę naraz na tych samych zadaniach, z tym samym modelem, ustawieniami i stanem początkowym. Uwzględnij małą poprawkę, audyt bez zapisu i błąd z niepoprawnymi danymi. Porównaj wynik, dowody, naruszenia zakresu i koszt całego zadania, jeśli jest dostępny. Zachowaj uproszczenie tylko przy utrzymaniu jakości i zabezpieczeń. Samo skrócenie tekstu nie mierzy skuteczności agenta.
 
 ## Standard taska
 
