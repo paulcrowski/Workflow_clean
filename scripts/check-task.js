@@ -1,4 +1,5 @@
 const fs = require("fs");
+const { reviewTask } = require("./task-review");
 
 const file = process.env.CHECK_TASK_FILE || "tasks/todo.md";
 
@@ -7,7 +8,7 @@ if (!fs.existsSync(file)) {
   process.exit(1);
 }
 
-const txt = fs.readFileSync(file, "utf8");
+const txt = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 
 const mode = workMode(txt);
 const requiredCommon = [
@@ -144,9 +145,10 @@ if (blockerMovesTask[1] === "NIE" && consecutiveNonBlockerTasks() >= 1) {
   process.exit(1);
 }
 
-const review = section("Review / Wyniki");
-if (!/(^|\n)PASS \/ FAIL:\s*(PASS|FAIL|Nie uruchomiono testów)/i.test(review)) {
-  console.error("tasks/todo.md Review / Wyniki must include concrete 'PASS / FAIL: PASS|FAIL|Nie uruchomiono testów'.");
+try {
+  reviewTask(txt);
+} catch (error) {
+  console.error(file, error.message);
   process.exit(1);
 }
 

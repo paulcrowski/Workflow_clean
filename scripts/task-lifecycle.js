@@ -1,4 +1,5 @@
 const fs = require("fs");
+const { reviewTask } = require("./task-review");
 const path = require("path");
 
 const cmd = process.argv[2];
@@ -19,6 +20,7 @@ function taskNew(a) {
   const change = a["change-mode"] || (mode === "AUDIT" ? "audit-only" : "code-change");
   const klass = up(a.classification || "REQUIRED");
   const files = list(a.files);
+  if (a.success === true) die("task:new", "Missing --success text.");
 
   must(slug, "task:new", "Missing --slug.");
   oneOf(mode, ["MINIMAL_FIX", "CONTENT_FIX", "RUNTIME_FIX", "STRUCTURE_FIX", "FEATURE", "AUDIT"], "task:new", "--mode");
@@ -40,7 +42,7 @@ function taskNew(a) {
     klass,
     module: a.module || "workflow",
     outcome: a.outcome || `Zrealizować task: ${slug}.`,
-    success: list(a.success)[0] || "Task ma dowód PASS.",
+    success: a.success?.trim() || "Task ma dowód PASS.",
     files: files.length ? files.join(", ") : "brak",
     allowed,
     review: "Nie uruchomiono testów"
@@ -55,17 +57,22 @@ function taskClose(a) {
   const txt = read(file);
   const id = field(txt, "Task ID");
   const status = field(txt, "Task Status");
-  const result = up(a.result || review(txt));
 
   must(id, "task:close", "Current task has no Task ID.");
   if (status !== "ACTIVE") die("task:close", `Task Status must be ACTIVE. Found: ${status || "missing"}.`);
   if (id.endsWith("-ready-for-next-task")) die("task:close", "Ready task is already clean.");
+  let review;
+  try {
+    review = reviewTask(txt, up(a.result));
+  } catch (error) {
+    die("task:close", error.message);
+  }
+  const { result, text: closed } = review;
   oneOf(result, ["PASS", "FAIL"], "task:close", "--result");
 
   const archive = path.join(archiveDir, `${id}.md`);
   if (fs.existsSync(archive) && !a.force) die("task:close", `Archive exists: ${archive}. Use --force intentionally.`);
 
-  const closed = txt.replace(/PASS \/ FAIL:\s*(PASS|FAIL|Nie uruchomiono testów)\s*$/im, `PASS / FAIL: ${result}`);
   write(archive, `# Archived Task\n\nClosed At: ${new Date().toISOString()}\nResult: ${result}\nSource File: ${file}\n\n${closed}`);
   write(file, render({
     id: `${date}-ready-for-next-task`,
@@ -79,7 +86,7 @@ function taskClose(a) {
     success: "Poprzedni task jest w archiwum.",
     files: `${show(file)}, ${show(archiveDir)}/**`,
     allowed: [show(file), `${show(archiveDir)}/**`],
-    review: "PASS"
+    review: "Nie uruchomiono testów"
   }));
   console.log(`task:close PASS - archived ${id} to ${archive}; reset ${file}`);
 }
@@ -180,7 +187,6 @@ function parse(argv) {
 
 function list(v) { return v ? String(v).split(",").map(x => x.trim()).filter(Boolean) : []; }
 function field(txt, name) { const m = txt.match(new RegExp(`^${name}:\\s*(.+?)\\s*$`, "m")); return m ? m[1].trim() : ""; }
-function review(txt) { const m = txt.match(/PASS \/ FAIL:\s*(PASS|FAIL)\s*$/im); return m ? m[1] : ""; }
 function read(file) { if (!fs.existsSync(file)) die("task", `Missing ${file}.`); return fs.readFileSync(file, "utf8"); }
 function write(file, txt) { fs.mkdirSync(path.dirname(file), { recursive: true }); const tmp = `${file}.tmp-${process.pid}`; fs.writeFileSync(tmp, txt); fs.renameSync(tmp, file); }
 function show(file) { const rel = path.relative(process.cwd(), path.resolve(file)); return rel.startsWith("..") ? file : rel; }

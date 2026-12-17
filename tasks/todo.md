@@ -70,6 +70,6 @@ Expected result: PASS.
 ## Review / Wyniki
 Co zmieniono: nie zakończono.
 Jak sprawdzono: nie uruchomiono jeszcze.
-PASS / FAIL: PASS
+PASS / FAIL: Nie uruchomiono testów
 Ryzyka: brak finalnej weryfikacji.
 Follow-up: brak.

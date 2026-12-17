@@ -21,6 +21,8 @@ Minimalny flow:
 7. Agent aktualizuje `tasks/todo.md`.
 8. Agent uruchamia `npm run task:close -- --result PASS` albo `FAIL`.
 
+Argument `--success` zawiera całe kryterium, także przecinki i liczby dziesiętne. Tylko listę ścieżek w `--files` rozdzielaj przecinkami.
+
 ## Dobor trybu pracy
 
 `MINIMAL_FIX`
@@ -137,6 +139,16 @@ Agent powinien wybrac:
 `AUDIT`
 
 ## Zamkniecie taska
+
+W sekcji `Review / Wyniki` wpisz w osobnych wierszach, co się zmieniło i jak to sprawdzono. Przykład po udanej próbie:
+
+```text
+Co zmieniono: Eksport zachowuje polski separator dziesiętny.
+Jak sprawdzono: Test eksportu dla 2,50 zł przed poprawką zwrócił 2 zł, po poprawce 2,50 zł.
+PASS / FAIL: PASS
+```
+
+W trakcie pracy dopuszczalny jest wpis `Nie uruchomiono testów`. Przy `PASS` zarówno `check:task`, jak i `task:close` wymagają opisu zmiany i weryfikacji. Odrzucają puste pola, domyślne teksty formularza i sam werdykt jako dowód. Treść dowodu trzeba ocenić na podstawie rzeczywistej próby. Komenda `--result PASS` nie nadpisze zapisanego `FAIL`. Po odrzuceniu wpisu zadanie pozostaje aktywne, bez nowego archiwum. Można je zamknąć z wynikiem `FAIL`.
 
 Po weryfikacji agent powinien:
 
