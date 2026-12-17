@@ -34,6 +34,8 @@ Dla `audit-only` wyjątek: opisz cel, zakres i wynik w rozmowie; nie uruchamiaj 
 
 Zawsze startuj od tego pliku.
 
+Na wyraźne zlecenie pracy w trybie „Studio” użyj [procedury Studio](docs/STUDIO.md). To zgoda na delegowanie w obrębie zadania, z zachowaniem jego trybu i zakresu. Jeśli brakuje procedury, zgłoś niedostępność Studio i pracuj samodzielnie. Bez zlecenia Studio lub osobnej prośby o delegowanie pracuj samodzielnie.
+
 Czytaj dodatkowe źródła tylko wtedy, gdy task tego wymaga:
 - `docs/AGENT_READY_WORKFLOW.md` przy projektowaniu zadania, prototypie, porównaniu A/B, odbiorze, braku postępu lub pracy z limitem czasu. Czytaj właściwą sekcję.
 - `docs/ARCHITECTURE_GUARDS.md` dla runtime/API/worker/UI/provider.

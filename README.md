@@ -30,6 +30,12 @@ Agent nie powinien zaczynać od kodowania. Najpierw dobiera tryb pracy, sprawdza
 
 Żeby ocenić zmianę instrukcji, porównaj wyniki na tych samych zadaniach przy tych samych ustawieniach modelu. Sama długość instrukcji nie mówi, czy agent pracuje lepiej.
 
+### Opcjonalny tryb Studio
+
+Napisz „Studio, napraw znikanie koszyka po odświeżeniu i sprawdź liczbę produktów”. Jeden agent ustali zakres, drugi przygotuje próbę i niezależnie oceni poprawkę, a trzeci ją wykona. Główny agent połączy zmiany i sprawdzi wynik. Zwykłe zadania pozostają jednoosobowe, o ile nie poprosisz o delegowanie.
+
+Do wersji lite dołącz [instrukcję Studio](docs/STUDIO.md) i [trzy profile](.codex/agents/) tylko wtedy, gdy chcesz korzystać z tego trybu. Zachowaj ścieżki i istniejące ustawienia projektu.
+
 ### Start bez programowania (lite)
 
 Nie musisz od razu instalować skryptów. Skopiuj do swojego projektu dwa pliki: `AGENTS.md` i `CLAUDE.md`. Codex czyta `AGENTS.md`, a Claude Code przez `CLAUDE.md` wczytuje ten sam plik.
@@ -151,6 +157,12 @@ The agent should inspect the facts before coding and choose verification that ma
 - **Verifying results.** The [guide](docs/AGENT_READY_WORKFLOW.md) explains how to compare A/B variants using the same data, review recordings through full playback, and finish Persistent runs within an agreed time budget. This makes it clear what the agent verified and what remains open.
 
 To evaluate changes to the instructions, compare results on the same tasks with the same model settings. Instruction length alone tells us little about agent performance.
+
+### Optional Studio mode
+
+Try “Studio, fix the cart disappearing on refresh and verify the item count.” One agent scopes the change, another defines the acceptance check and independently reviews the fix, and a third implements it. The lead agent integrates and verifies the result. Ordinary tasks stay with one agent unless you ask for delegation.
+
+For a lite installation, include the [Studio guide](docs/STUDIO.md) and [three profiles](.codex/agents/) only if you want this mode. Keep their relative paths and preserve existing project settings.
 
 ### Start without coding (lite)
 
