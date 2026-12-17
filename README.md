@@ -23,6 +23,12 @@ Agent nie powinien zaczynać od kodowania. Najpierw dobiera tryb pracy, sprawdza
 
 ### Co zmieniliśmy i dlaczego · 17 grudnia 2026
 
+- **Pełne kryteria.** `task:new` zachowuje cały tekst `--success`. W poleceniu „Sprawdź zapis, odczyt i cenę 2,50 zł” wcześniej zostawało tylko „Sprawdź zapis”.
+- **Co stoi za `PASS`.** [Kontrola wyniku](scripts/task-review.js) odrzuca puste i domyślne opisy zmian lub weryfikacji. Samo `--result PASS` nie nadpisze zapisanego `FAIL`. Skrypt sprawdza wpis, a ocenę dowodu pozostawia recenzentowi.
+- **Szybsza informacja zwrotna.** Nową funkcję zaczynamy od jednej działającej ścieżki. Przy błędzie powtarzamy te same kroki przed poprawką i po niej, aż do wyniku widocznego dla użytkownika. Po dwóch próbach bez postępu zmieniamy sposób diagnozy.
+
+#### Wcześniejsze zmiany z tego dnia
+
 - **Krótsze plany i raporty.** W [instrukcji agenta](AGENTS.md) uprościliśmy formularze, żeby od razu było widać wynik, dowód i ograniczenia.
 - **Samodzielna praca.** Agent sprawdza zastrzeżenia na podstawie faktów, przy przeszkodzie szuka innej drogi w dozwolonym zakresie i kończy niezależne części zadania. Przy dłuższej pracy informuje o postępach.
 - **Jasne limity.** Dokumentacja odpowiada teraz [kontroli rozmiaru zmian](scripts/check-diff-size.js). W trybach `RUNTIME_FIX`, `STRUCTURE_FIX` i `FEATURE` limit wynosi 12 liczonych plików i 250 dodanych lub usuniętych linii łącznie. Sam odczyt pliku nie zużywa limitu.
@@ -33,6 +39,8 @@ Agent nie powinien zaczynać od kodowania. Najpierw dobiera tryb pracy, sprawdza
 ### Opcjonalny tryb Studio
 
 Napisz „Studio, napraw znikanie koszyka po odświeżeniu i sprawdź liczbę produktów”. Jeden agent ustali zakres, drugi przygotuje próbę i niezależnie oceni poprawkę, a trzeci ją wykona. Główny agent połączy zmiany i sprawdzi wynik. Zwykłe zadania pozostają jednoosobowe, o ile nie poprosisz o delegowanie.
+
+Druga para oczu przydaje się, gdy łatwo przeoczyć część zadania. Uzgodnienia i dodatkowe próby mogą jednak kosztować więcej czasu i tokenów. Przy drobnej poprawce zwykle wystarczy jeden agent. Gdy narzędzie nie obsługuje delegowania, agent zgłasza brak niezależnej recenzji.
 
 Do wersji lite dołącz [instrukcję Studio](docs/STUDIO.md) i [trzy profile](.codex/agents/) tylko wtedy, gdy chcesz korzystać z tego trybu. Zachowaj ścieżki i istniejące ustawienia projektu.
 
@@ -83,7 +91,7 @@ npm run task:new -- \
 
 Komenda tworzy `tasks/todo.md`, ustawia tryb i twardą allowlistę plików. Nie trzeba ręcznie wypełniać formularza.
 
-Po zakończeniu:
+Przed zamknięciem agent uzupełnia pola `Co zmieniono` i `Jak sprawdzono` w sekcji `Review / Wyniki` w `tasks/todo.md`. Po udanej weryfikacji może zamknąć zadanie.
 
 ```bash
 npm run task:close -- --result PASS
@@ -151,6 +159,12 @@ The agent should inspect the facts before coding and choose verification that ma
 
 ### What changed and why · December 17, 2026
 
+- **Complete criteria.** `task:new` keeps the full `--success` text. A request like “Check saving, loading and the price of €2.50” used to stop at “Check saving”.
+- **What backs a `PASS`.** The [review check](scripts/task-review.js) rejects blank or default change and verification descriptions. Passing `--result PASS` cannot override a recorded `FAIL`. The script checks the entry. A reviewer still needs to assess the evidence.
+- **Earlier feedback.** We start new features with one working path. For bugs, we repeat the same steps before and after the fix and check what the user sees. After two attempts without progress, we change how we investigate.
+
+#### Earlier changes that day
+
 - **Shorter plans and reports.** We simplified the templates in the [agent instructions](AGENTS.md) so readers can quickly find the result, evidence, and limitations.
 - **More independent work.** The agent checks feedback against the evidence, tries another approach within scope when blocked, and finishes independent parts of the task. It shares progress during longer runs.
 - **Clear limits.** The documentation now matches the [diff size check](scripts/check-diff-size.js). For `RUNTIME_FIX`, `STRUCTURE_FIX`, and `FEATURE`, the limits are 12 counted files and 250 lines of additions and deletions combined. Reading a file does not count toward the limit.
@@ -161,6 +175,8 @@ To evaluate changes to the instructions, compare results on the same tasks with 
 ### Optional Studio mode
 
 Try “Studio, fix the cart disappearing on refresh and verify the item count.” One agent scopes the change, another defines the acceptance check and independently reviews the fix, and a third implements it. The lead agent integrates and verifies the result. Ordinary tasks stay with one agent unless you ask for delegation.
+
+An independent reviewer can catch missed requirements. Coordination and extra checks can cost more time and tokens, so one agent is usually enough for a small fix. If the tool cannot delegate, the agent reports that independent review was unavailable.
 
 For a lite installation, include the [Studio guide](docs/STUDIO.md) and [three profiles](.codex/agents/) only if you want this mode. Keep their relative paths and preserve existing project settings.
 
@@ -211,7 +227,7 @@ npm run task:new -- \
 
 This creates `tasks/todo.md`, selects the work mode, and records the file allowlist. You do not need to fill the form by hand.
 
-When the work is complete:
+Before closing the task, the agent fills in `Co zmieniono` (what changed) and `Jak sprawdzono` (how it was verified) under `Review / Wyniki` in `tasks/todo.md`. Once verification succeeds, the agent can close the task.
 
 ```bash
 npm run task:close -- --result PASS
