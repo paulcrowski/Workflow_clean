@@ -21,6 +21,15 @@ Workflow porządkuje pracę agenta wokół pięciu pytań:
 
 Agent nie powinien zaczynać od kodowania. Najpierw dobiera tryb pracy, sprawdza fakty, a po zmianie uruchamia kontrole odpowiednie do ryzyka.
 
+### Co zmieniliśmy i dlaczego · 17 grudnia 2026
+
+- **Krótsze plany i raporty.** W [instrukcji agenta](AGENTS.md) uprościliśmy formularze, żeby od razu było widać wynik, dowód i ograniczenia.
+- **Samodzielna praca.** Agent sprawdza zastrzeżenia na podstawie faktów, przy przeszkodzie szuka innej drogi w dozwolonym zakresie i kończy niezależne części zadania. Przy dłuższej pracy informuje o postępach.
+- **Jasne limity.** Dokumentacja odpowiada teraz [kontroli rozmiaru zmian](scripts/check-diff-size.js). W trybach `RUNTIME_FIX`, `STRUCTURE_FIX` i `FEATURE` limit wynosi 12 liczonych plików i 250 dodanych lub usuniętych linii łącznie. Sam odczyt pliku nie zużywa limitu.
+- **Sprawdzanie wyników.** [Przewodnik](docs/AGENT_READY_WORKFLOW.md) opisuje, jak porównywać warianty A/B na tych samych danych, oceniać nagrania po pełnym odtworzeniu i kończyć pracę w trybie Persistent w ustalonym czasie. Dzięki temu wiadomo, co agent rzeczywiście sprawdził i co pozostaje do zrobienia.
+
+Żeby ocenić zmianę instrukcji, porównaj wyniki na tych samych zadaniach przy tych samych ustawieniach modelu. Sama długość instrukcji nie mówi, czy agent pracuje lepiej.
+
 ### Start bez programowania (lite)
 
 Nie musisz od razu instalować skryptów. Skopiuj do swojego projektu dwa pliki: `AGENTS.md` i `CLAUDE.md`. Codex czyta `AGENTS.md`, a Claude Code przez `CLAUDE.md` wczytuje ten sam plik.
@@ -133,6 +142,15 @@ The agent works outcome-first:
 5. make the smallest safe change.
 
 The agent should inspect the facts before coding and choose verification that matches the risk.
+
+### What changed and why · December 17, 2026
+
+- **Shorter plans and reports.** We simplified the templates in the [agent instructions](AGENTS.md) so readers can quickly find the result, evidence, and limitations.
+- **More independent work.** The agent checks feedback against the evidence, tries another approach within scope when blocked, and finishes independent parts of the task. It shares progress during longer runs.
+- **Clear limits.** The documentation now matches the [diff size check](scripts/check-diff-size.js). For `RUNTIME_FIX`, `STRUCTURE_FIX`, and `FEATURE`, the limits are 12 counted files and 250 lines of additions and deletions combined. Reading a file does not count toward the limit.
+- **Verifying results.** The [guide](docs/AGENT_READY_WORKFLOW.md) explains how to compare A/B variants using the same data, review recordings through full playback, and finish Persistent runs within an agreed time budget. This makes it clear what the agent verified and what remains open.
+
+To evaluate changes to the instructions, compare results on the same tasks with the same model settings. Instruction length alone tells us little about agent performance.
 
 ### Start without coding (lite)
 
