@@ -35,7 +35,7 @@ Dla `audit-only` wyjątek: opisz cel, zakres i wynik w rozmowie; nie uruchamiaj 
 Zawsze startuj od tego pliku.
 
 Czytaj dodatkowe źródła tylko wtedy, gdy task tego wymaga:
-- `docs/AGENT_READY_WORKFLOW.md` przy projektowaniu zadania, porównaniu A/B, odbiorze nagrania lub pracy z limitem czasu. Czytaj właściwą sekcję.
+- `docs/AGENT_READY_WORKFLOW.md` przy projektowaniu zadania, prototypie, porównaniu A/B, odbiorze, braku postępu lub pracy z limitem czasu. Czytaj właściwą sekcję.
 - `docs/ARCHITECTURE_GUARDS.md` dla runtime/API/worker/UI/provider.
 - `docs/CODE_STRUCTURE_GUARDS.md` dla dużych plików, granic modułów i zależności.
 - `docs/CONTEXT_BUDGET_GUARD.md` dla długich albo drogich sesji.
@@ -91,7 +91,9 @@ Zasady:
 - Przed edycją nazwij jawne non-goals oraz zachowania, które mają pozostać bez zmian.
 - Implementuj tylko `REQUIRED`: najmniejszą bezpieczną zmianę spełniającą task w aktualnej allowliście.
 - Preferuj właściwy istniejący moduł. Abstrakcję, adapter, zależność, konfigurację, compatibility layer albo równoległą implementację dodaj tylko, gdy wymaga tego aktualny kontrakt, bezpieczeństwo wdrożenia lub guard struktury.
-- Uruchom najbliższe istniejące testy. Dodaj skupiony test regresyjny tylko wtedy, gdy obecne testy nie wykryją zmienianego zachowania.
+- Przed naprawą odtwórz zgłoszony objaw. Ustal kryterium odbioru i powtórz tę samą próbę po zmianie. Wykonawca nie może sam złagodzić kryterium.
+- Uruchom najbliższe testy. Gdy nie wykrywają błędu, dodaj celowany test regresji. Przy nawrocie zapewnij trwałą próbę, choćby scenariusz ręczny.
+- Nową funkcję zacznij od najmniejszego działającego fragmentu. Przy odbiorze przejdź zmienioną ścieżkę od działania użytkownika do widocznego skutku. Wskaż, czego automat nie sprawdził.
 - Wykonaj obowiązkowe kontrole repo. Po PASS poszerzaj lub powtarzaj testy tylko po kolejnej zmianie, błędzie albo przy nierozstrzygniętym ryzyku. Dla copy i małego UI polish dobierz odczyt diffu lub visual/render proof; nie dodawaj testów powielających treść.
 - Jeśli zakres lub architektura zaczyna rosnąć, zatrzymaj się i wykonaj re-plan albo ESCALATION.
 
@@ -117,7 +119,7 @@ Przed przekroczeniem limitu trybu zatrzymaj się i przeplanuj zmianę. Dla `RUNT
 Przed małą poprawką podaj tryb, przyczynę z dowodem, zmianę i sposób sprawdzenia. Dla większej uwzględnij też blocker, granice, kontrakt, ryzyka, wymagane zabezpieczenia i plan testów. W audycie podaj fakty, dowody, ryzyka i plan naprawczy.
 
 - Oceniaj zastrzeżenia na podstawie dowodów. Sprawdź wątpliwości, uzasadnij podtrzymane stanowisko lub nazwij i popraw błąd.
-- Przy przeszkodzie sprawdź inną drogę w zakresie zadania i dokończ niezależne części. Dla zablokowanej części zastosuj zasady Escalation.
+- Przy przeszkodzie szukaj innej drogi w zakresie zadania. Po dwóch próbach bez postępu zmień hipotezę, dane lub metodę pomiaru. Dokończ niezależne części. Przy braku dowodów zastosuj Escalation.
 - Przy długiej pracy informuj krótko o postępie mniej więcej co minutę w naturalnej przerwie. Przy samym monitorowaniu zgłaszaj istotne zmiany.
 
 ## Zakazy

@@ -75,23 +75,32 @@ Dla `RUNTIME_FIX`, `STRUCTURE_FIX` i `FEATURE` podziel guardy:
 
 Implementuj tylko `REQUIRED`. Reszte zapisz do `ParkingLot.md`, jesli jest uzyteczna.
 
-## Closed Loop
+## Od objawu do odbioru
 
-Kazdy task dla agenta musi byc zamknietym ukladem:
+Dla błędu potwierdź wersję i środowisko zgłoszenia. Zapisz działanie użytkownika, oczekiwany skutek i objaw. Przed poprawką sprawdź, czy próba wykrywa właśnie ten objaw.
 
 ```text
 REPRO -> FAIL -> FIX -> PASS
 ```
 
-Agent musi wiedziec:
-- co ma zrobic,
-- w jakim zakresie dziala,
-- jak odtworzyc problem,
-- jak sprawdzic wynik,
-- co oznacza `PASS`,
-- co oznacza `FAIL`.
+Powtórz próbę na tych samych danych i ustawieniach. Jeśli problemu nie udało się odtworzyć, podaj brakujący dowód. Jeśli sam test jest błędny, uzasadnij zmianę oczekiwania osobno i uzyskaj niezależną ocenę przed uznaniem wyniku. Nie wyłączaj nieudanej próby, żeby zaliczyć zadanie.
 
-Jesli task tego nie zawiera, task jest zle zaprojektowany. Nie zaczynaj kodowania. Najpierw popraw task.
+### Nowy pomysł
+
+Zanim rozbudujesz rozwiązanie, sprawdź jedną pełną ścieżkę w istniejącym produkcie. Przykładowo przy eksporcie zacznij od jednego raportu i otwórz pobrany plik. Sprawdź wartości i format. Dopiero po tej próbie rozszerzaj funkcję w uzgodnionym zakresie.
+
+Gdy uwaga jest ogólna, np. „tu się gubię”, odtwórz konkretny moment. Wskaż, co użytkownik widział, a co jest hipotezą. Przydatny może być fragment nagrania lub podobny sprawdzony widok. Wybierz jedną zmianę i ustal, po czym poznasz poprawę.
+
+### Brak postępu
+
+Po dwóch próbach bez nowych informacji podaj oczekiwany i rzeczywisty wynik oraz odrzucone hipotezy. Przed kolejną próbą zmień sposób diagnozy. Przykładowo gdy dwie poprawki eksportu dają ten sam zły wynik, porównaj dane wejściowe z zawartością pliku przed dalszą edycją. To limit nieskutecznej metody. Nie ponawiaj operacji z efektem ubocznym bez sprawdzenia jej stanu i zasad ponawiania.
+
+### Dowód dla każdego kryterium
+
+- Powtarzalne kontrole automatyzuj w istniejących testach lub skryptach. Przy nawrocie błędu zachowaj próbę, która go wykrywa. Dla ocen wymagających człowieka zapisz kroki i kryterium odbioru w dozwolonym miejscu.
+- Przejdź cały zmieniony scenariusz zwykłym interfejsem, także po integracji. Dla usługi użyj jej publicznego kontraktu. Zachowaj granice uprawnień i osobną zgodę na publikację.
+- Wskaż wersję, obserwację i dowód dla każdego kryterium. Ujawnij użycie atrap, bezpośredniego odczytu stanu lub skrótów. Test API może potwierdzić zapis. Do potwierdzenia, że użytkownik zobaczy zmianę po odświeżeniu, trzeba sprawdzić także ekran.
+- Gdy brakuje środowiska lub oceny człowieka, podaj sprawdzony zakres i brakującą próbę. Nie oznaczaj całego zadania jako `PASS`.
 
 ## Dobry task
 
